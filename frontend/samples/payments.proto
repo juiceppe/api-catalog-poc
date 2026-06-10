@@ -1,0 +1,49 @@
+syntax = "proto3";
+
+package payments.v1;
+
+service PaymentService {
+  rpc CreatePayment(CreatePaymentRequest) returns (Payment);
+  rpc GetPayment(GetPaymentRequest) returns (Payment);
+  rpc ListPayments(ListPaymentsRequest) returns (ListPaymentsResponse);
+  rpc RefundPayment(RefundPaymentRequest) returns (Payment);
+  rpc CancelPayment(CancelPaymentRequest) returns (Payment);
+}
+
+message Payment {
+  string id = 1;
+  int64 amount_cents = 2;
+  string currency = 3;
+  string status = 4;
+  string customer_id = 5;
+}
+
+message CreatePaymentRequest {
+  int64 amount_cents = 1;
+  string currency = 2;
+  string customer_id = 3;
+}
+
+message GetPaymentRequest {
+  string id = 1;
+}
+
+message ListPaymentsRequest {
+  int32 page_size = 1;
+  string page_token = 2;
+  string customer_id = 3;
+}
+
+message ListPaymentsResponse {
+  repeated Payment payments = 1;
+  string next_page_token = 2;
+}
+
+message RefundPaymentRequest {
+  string id = 1;
+  int64 amount_cents = 2;
+}
+
+message CancelPaymentRequest {
+  string id = 1;
+}

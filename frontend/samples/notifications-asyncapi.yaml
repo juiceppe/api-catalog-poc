@@ -1,0 +1,32 @@
+asyncapi: 2.6.0
+info:
+  title: Notifications API
+  version: 1.0.0
+  description: Sample AsyncAPI describing notification delivery events.
+channels:
+  notifications/email:
+    publish:
+      message:
+        payload:
+          type: object
+          properties:
+            to: { type: string }
+            subject: { type: string }
+            body: { type: string }
+  notifications/push:
+    publish:
+      message:
+        payload:
+          type: object
+          properties:
+            deviceToken: { type: string }
+            title: { type: string }
+            body: { type: string }
+  notifications/sms:
+    publish:
+      message:
+        payload:
+          type: object
+          properties:
+            phone: { type: string }
+            body: { type: string }

@@ -1,0 +1,11 @@
+apiVersion: backstage.io/v1alpha1
+kind: API
+metadata:
+  name: inventory-api
+  tags:
+    - internal
+spec:
+  type: grpc
+  lifecycle: beta
+  environment: staging
+  owner: team-inventory

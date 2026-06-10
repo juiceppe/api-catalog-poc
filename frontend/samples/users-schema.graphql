@@ -1,0 +1,43 @@
+# Users API - identity and account management
+
+schema {
+  query: Query
+  mutation: Mutation
+}
+
+type Query {
+  user(id: ID!): User
+  users(limit: Int = 20): [User!]!
+}
+
+type Mutation {
+  createUser(input: CreateUserInput!): User!
+  updateUser(id: ID!, input: UpdateUserInput!): User!
+  deleteUser(id: ID!): Boolean!
+}
+
+type User {
+  id: ID!
+  email: String!
+  name: String
+  role: Role!
+  createdAt: String!
+}
+
+enum Role {
+  ADMIN
+  MEMBER
+  GUEST
+}
+
+input CreateUserInput {
+  email: String!
+  name: String
+  role: Role
+}
+
+input UpdateUserInput {
+  email: String
+  name: String
+  role: Role
+}

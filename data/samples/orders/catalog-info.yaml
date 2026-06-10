@@ -1,0 +1,12 @@
+apiVersion: backstage.io/v1alpha1
+kind: API
+metadata:
+  name: orders-api
+  description: Customer-facing order lifecycle.
+  tags:
+    - restricted
+spec:
+  type: openapi
+  lifecycle: live
+  environment: production
+  owner: team-orders

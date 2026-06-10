@@ -1,0 +1,51 @@
+openapi: 3.0.3
+info:
+  title: Books API
+  version: 1.4.0
+  description: Sample API for browsing and reviewing books used as a legacy upload demo.
+servers:
+  - url: https://api.example.com/v1
+paths:
+  /books:
+    get:
+      summary: List books
+      responses:
+        "200":
+          description: OK
+    post:
+      summary: Add a book
+      responses:
+        "201":
+          description: Created
+  /books/{id}:
+    get:
+      summary: Get a book
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+        "404":
+          description: Not found
+  /reviews:
+    get:
+      summary: List reviews
+      responses:
+        "200":
+          description: OK
+components:
+  schemas:
+    Book:
+      type: object
+      required: [id, title]
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        author:
+          type: string

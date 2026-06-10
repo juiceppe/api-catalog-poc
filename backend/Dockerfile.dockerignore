@@ -1,0 +1,10 @@
+**/.git
+**/.DS_Store
+**/node_modules
+**/bin
+**/dist
+**/.next
+data/catalog.json
+data/samples
+frontend
+*.log

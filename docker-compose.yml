@@ -1,0 +1,51 @@
+name: goose-org
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    image: goose-org/backend:dev
+    container_name: goose-backend
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    volumes:
+      - catalog-data:/data
+    # --seed primes an empty volume with the 4 sample APIs on first start.
+    # The seed loop skips duplicates, so leaving this in is safe for restarts.
+    command: ["--data", "/data/catalog.json", "--addr", ":8080", "--seed"]
+    networks:
+      - goose
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        # The browser (host) calls the backend on the published port, not the
+        # internal compose hostname. Override at build time for non-dev deploys.
+        NEXT_PUBLIC_API_BASE: http://localhost:8080
+    image: goose-org/frontend:dev
+    container_name: goose-frontend
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - goose
+
+networks:
+  goose:
+    driver: bridge
+
+volumes:
+  catalog-data:
